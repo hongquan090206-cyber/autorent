@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoRent Dashboard - Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-[#0f111a] text-white font-sans">
+    <nav class="bg-[#141724] p-4 text-white flex justify-between items-center border-b border-gray-800">
+        <h1 class="text-lg font-bold flex items-center gap-2">🛠️ Hệ Thống Quản Trị Xe AutoRent</h1>
+        <button id="btn-logout" class="bg-gray-800 hover:bg-red-600 px-4 py-2 rounded-xl text-sm transition font-semibold">Đăng xuất</button>
+    </nav>
+
+    <div class="max-w-7xl mx-auto p-6 space-y-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="bg-[#141724] border border-gray-800 p-6 rounded-2xl h-fit shadow-xl">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-green-500"><i class="fa-solid fa-plus-circle"></i> Thêm xe mới</h2>
+                <form id="add-car-form" class="space-y-4">
+                    <div><label class="text-xs text-gray-400 font-bold mb-1 block">Tên mẫu xe</label><input type="text" id="car-name" class="w-full p-2.5 bg-[#1b1f32] border border-gray-800 rounded-xl" required></div>
+                    <div><label class="text-xs text-gray-400 font-bold mb-1 block">Dòng xe</label><input type="text" id="car-cat" class="w-full p-2.5 bg-[#1b1f32] border border-gray-800 rounded-xl" required></div>
+                    <div><label class="text-xs text-gray-400 font-bold mb-1 block">Giá thuê ($/Ngày)</label><input type="number" id="car-price" class="w-full p-2.5 bg-[#1b1f32] border border-gray-800 rounded-xl" required></div>
+                    <div><label class="text-xs text-gray-400 font-bold mb-1 block">Đường dẫn ảnh xe</label><input type="url" id="car-image" class="w-full p-2.5 bg-[#1b1f32] border border-gray-800 rounded-xl" required></div>
+                    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 py-3 rounded-xl font-bold transition">Đăng xe ngay</button>
+                </form>
+            </div>
+
+            <div class="bg-[#141724] border border-gray-800 p-6 rounded-2xl lg:col-span-2 shadow-xl">
+                <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-red-500"><i class="fa-solid fa-car"></i> Quản lý đội xe trong kho</h2>
+                <div class="overflow-x-auto rounded-xl border border-gray-800/60">
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="bg-[#1b1f32] text-gray-300 border-b border-gray-800"><th class="p-3">Hình</th><th class="p-3">Tên xe</th><th class="p-3 w-48">Trạng thái kho</th><th class="p-3 text-center w-20">Xóa</th></tr>
+                        </thead>
+                        <tbody id="admin-table-body" class="divide-y divide-gray-800/40"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-[#141724] border border-gray-800 p-6 rounded-2xl shadow-xl">
+            <h2 class="text-xl font-bold mb-4 flex items-center gap-2 text-blue-500"><i class="fa-solid fa-envelope-open-text"></i> Danh sách khách hàng gửi yêu cầu thuê xe</h2>
+            <div class="overflow-x-auto rounded-xl border border-gray-800/60">
+                <table class="w-full text-left text-sm">
+                    <thead>
+                        <tr class="bg-[#1b1f32] text-gray-300 border-b border-gray-800">
+                            <th class="p-3.5">Khách hàng</th>
+                            <th class="p-3.5">Email liên hệ</th>
+                            <th class="p-3.5">Xe muốn thuê</th>
+                            <th class="p-3.5">Giá tiền</th>
+                            <th class="p-3.5 text-center">Xử lý đơn</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-bookings-body" class="divide-y divide-gray-800/40">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="app.js"></script>
+</body>
+</html>

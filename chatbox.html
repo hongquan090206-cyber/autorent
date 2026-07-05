@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thuê Xe Ô Tô</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <button class="chat-btn" onclick="toggleChat()">
+        <i class="fa-solid fa-comments"></i> Hỗ trợ ngay
+    </button>
+
+    <div class="chat-box" id="chatBox">
+        <div class="chat-header">
+            <div class="user-info">
+                <i class="fa-solid fa-car-side"></i>
+                <div>
+                    <h4>CarRental Support</h4>
+                    <p>Thường trả lời ngay</p>
+                </div>
+            </div>
+            <button class="close-btn" onclick="toggleChat()">&times;</button>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+            <div class="message bot-msg">
+                Xin chào! Bạn muốn tìm hiểu dịch vụ thuê xe tự lái hay có tài xế ạ?
+            </div>
+        </div>
+
+        <div class="chat-footer">
+            <input type="text" id="chatInput" placeholder="Nhập tin nhắn..." onkeypress="handleKeyPress(event)">
+            <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

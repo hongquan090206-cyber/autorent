@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoRent - Danh Sách Xe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-[#0f111a] text-white font-sans">
+    <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center border-b border-gray-900 sticky top-0 bg-[#0f111a] z-50">
+        <div class="flex items-center space-x-2">
+            <div class="bg-red-600 p-2 rounded-lg text-white">🚗</div>
+            <span class="text-xl font-bold tracking-wider">Auto<span class="text-red-500">Rent</span></span>
+        </div>
+        <div class="hidden md:flex space-x-8 text-gray-400 font-medium">
+            <a href="index.html" class="hover:text-white transition">Trang Chủ</a>
+            <a href="listings.html" class="text-red-500 font-bold">Listings</a>
+            <a href="about.html" class="hover:text-white transition">About</a>
+            <a href="contact.html" class="hover:text-white transition">Contact</a>
+        </div>
+        <div id="nav-auth-2" class="flex items-center space-x-4"></div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
+        <aside class="bg-[#141724] p-6 rounded-2xl border border-gray-800/60 h-fit space-y-6">
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Tìm kiếm xe</h3>
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-gray-500 text-sm"></i>
+                    <input type="text" id="search-box" placeholder="Nhập tên xe..." class="w-full bg-[#1b1f32] border border-gray-800 rounded-xl py-2 pl-9 pr-4 text-sm outline-none focus:border-red-500 transition text-white">
+                </div>
+            </div>
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Phân loại</h3>
+                <div class="space-y-2 text-sm text-gray-300">
+                    <label class="flex items-center space-x-2"><input type="checkbox" id="filter-all" checked class="accent-red-500"> <span>Tất cả loại xe</span></label>
+                    <label class="flex items-center space-x-2"><input type="checkbox" value="SUV" class="type-filter accent-red-500"> <span>SUV</span></label>
+                    <label class="flex items-center space-x-2"><input type="checkbox" value="Sedan" class="type-filter accent-red-500"> <span>Sedan</span></label>
+                    <label class="flex items-center space-x-2"><input type="checkbox" value="Sports" class="type-filter accent-red-500"> <span>Sports</span></label>
+                </div>
+            </div>
+        </aside>
+
+        <main class="lg:col-span-3">
+            <div id="listings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </main>
+    </div>
+
+    <div id="detail-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-[#141724] border border-gray-800 rounded-2xl max-w-2xl w-full overflow-hidden relative shadow-2xl">
+            <button id="close-modal" class="absolute top-4 right-4 bg-gray-800 text-gray-400 hover:text-white p-2 rounded-full z-10"><i class="fa-solid fa-xmark"></i></button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
